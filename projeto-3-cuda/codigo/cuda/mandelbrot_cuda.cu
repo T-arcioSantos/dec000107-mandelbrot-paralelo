@@ -121,7 +121,6 @@ int mandelbrot_gerar_cuda(
     const size_t total_pixels = config->largura * config->altura;
     const size_t bytes_matriz = total_pixels * sizeof(int32_t);
 
-    //1. alocacação da dmatriz na vram e criar 6 eventos
     int32_t *d_matriz = NULL;
     cudaEvent_t ev_h2d_ini, ev_h2d_fim, ev_kernel_ini, ev_kernel_fim, ev_d2h_ini, ev_d2h_fim;
 
@@ -133,13 +132,11 @@ int mandelbrot_gerar_cuda(
     CUDA_CHECK(cudaEventCreate(&ev_d2h_ini));
     CUDA_CHECK(cudaEventCreate(&ev_d2h_fim));
 
-    //2. h2d/ cOpiar h_prams para a memoria const c_paramentros
     CUDA_CHECK(cudaEventRecord(ev_h2d_ini, 0));
     CUDA_CHECK(cudaMemcpyToSymbol(c_parametros, &h_parametros, sizeof(MandelbrotParametrosGPU)));
     CUDA_CHECK(cudaEventRecord(ev_h2d_fim, 0));
     CUDA_CHECK(cudaEventSynchronize(ev_h2d_fim));
 
-    //3. Calcular a grade 2d com o teto e remeter o kenel
     dim3 dimBloco((unsigned int)bloco_x, (unsigned int)bloco_y);
     dim3 dimGrade((unsigned int)((config->largura + (size_t)bloco_x - 1) / (size_t)bloco_x), 
     (unsigned int)((config->altura + (size_t)bloco_y - 1) / (size_t)bloco_y));
@@ -150,7 +147,6 @@ int mandelbrot_gerar_cuda(
     CUDA_CHECK(cudaEventRecord(ev_kernel_fim, 0));
     CUDA_CHECK(cudaEventSynchronize(ev_kernel_fim));
 
-    //4. d2H ; D_matriz voltad para a hmatriz
     CUDA_CHECK(cudaEventRecord(ev_d2h_ini, 0));
     CUDA_CHECK(cudaMemcpy(h_matriz, d_matriz, bytes_matriz, cudaMemcpyDeviceToHost));
     CUDA_CHECK(cudaEventRecord(ev_d2h_fim, 0));

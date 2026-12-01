@@ -424,7 +424,6 @@ int main(int argc, char **argv) {
         goto cleanup;
     }
 
-    /* 1) Warm-up (descartado da estatistica) */
     for (int w = 0; w < op.warmup; ++w) {
         MandelbrotMetricasCuda metricas_descarte = {0};
         if (!mandelbrot_gerar_cuda(&op.config, h_matriz, op.bloco_x, op.bloco_y,
@@ -435,7 +434,6 @@ int main(int argc, char **argv) {
         }
     }
 
-    /* 2) Repeticoes oficiais */
     size_t n_reps = (size_t)op.reps;
     h2d  = (double *)malloc(n_reps * sizeof(double));
     kern = (double *)malloc(n_reps * sizeof(double));
@@ -464,7 +462,6 @@ int main(int argc, char **argv) {
         ultima_metrica = m;
     }
 
-    /* 3) Resumo estruturado com medianas */
     double med_h2d_ms   = mediana_double(h2d, op.reps);
     double med_kern_ms  = mediana_double(kern, op.reps);
     double med_d2h_ms   = mediana_double(d2h, op.reps);
@@ -486,7 +483,6 @@ int main(int argc, char **argv) {
                (uint64_t)ultima_metrica.ciclos_max);
     }
 
-    /* 4) Validacao opcional (--validar) */
     codigo_saida = EXIT_SUCCESS;
     if (op.validar) {
         if (!validar_contra_serial(&op.config, h_matriz)) {
@@ -495,7 +491,6 @@ int main(int argc, char **argv) {
         }
     }
 
-    /* 5) Escrita opcional em disco */
     if (!op.no_write) {
         double t0 = agora_ms();
         int ok_bin = mandelbrot_salvar_binario(op.saida_bin, &op.config, h_matriz);

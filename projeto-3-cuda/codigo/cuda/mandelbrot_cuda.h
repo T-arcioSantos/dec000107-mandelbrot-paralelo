@@ -43,4 +43,4 @@ void mandelbrot_cuda_imprimir_info_gpu(void);
 }
 #endif
 
-#endif // MANDELBROT_CUDA_H
+#endif
