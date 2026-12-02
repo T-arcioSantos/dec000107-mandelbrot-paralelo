@@ -1,0 +1,10 @@
+$ '/mnt/c/Users/jpabl/OneDrive/Área de Trabalho/pp/dec000107-mandelbrot-paralelo/projeto-3-cuda/compilacao/mandelbrot_serial' --largura 4096 --altura 4096 --max-iter 5000 --re-min -0.745143887 --re-max -0.742143887 --im-min 0.130325904 --im-max 0.133325904
+Matriz 4096x4096 gerada com MAX_ITER=5000.
+Regiao: Re=[-0.7, -0.7], Im=[0.1, 0.1].
+Amostras: primeiro=215, meio=30, ultimo=51.
+Tempo de geracao: 5.916182 segundos. 
+Tempo de escrita: 0.341952 segundos. 
+Matriz binaria salva em saidas/matrizes/mandelbrot_serial.bin.
+Imagem PGM salva em saidas/imagens/mandelbrot_serial.pgm.
+
+exit_code=0

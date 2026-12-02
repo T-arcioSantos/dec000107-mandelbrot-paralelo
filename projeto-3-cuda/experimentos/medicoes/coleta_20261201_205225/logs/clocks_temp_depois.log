@@ -1,0 +1,59 @@
+$ nvidia-smi -q -d CLOCK,TEMPERATURE
+
+==============NVSMI LOG==============
+
+Timestamp                                              : Tue Dec  1 21:03:36 2026
+Driver Version                                         : 610.74 [Deprecated; will be removed in CUDA 14.0. Use KMD Version instead]
+CUDA Version                                           : 13.3 [Deprecated; will be removed in CUDA 14.0. Use CUDA UMD Version instead]
+KMD Version                                            : 610.74
+CUDA UMD Version                                       : 13.3
+
+Attached GPUs                                          : 1
+GPU 00000000:01:00.0
+    Temperature
+        GPU Current Temp                               : 50 C
+        GPU Current T.Limit Temp                       : N/A
+        GPU Shutdown Temp                              : 99 C
+        GPU Slowdown Temp                              : 94 C
+        GPU Max Operating Temp                         : 102 C
+        GPU Target Temperature Specification           : 87 C
+        Memory Current Temp                            : N/A
+        Memory Max Operating Temp                      : N/A
+    Clocks
+        Graphics                                       : 1380 MHz
+        SM                                             : 1380 MHz
+        Memory                                         : 6000 MHz
+        Video                                          : 1275 MHz
+    Applications Clocks
+        Graphics                                       : Requested functionality has been deprecated
+        Memory                                         : Requested functionality has been deprecated
+    Default Applications Clocks
+        Graphics                                       : Requested functionality has been deprecated
+        Memory                                         : Requested functionality has been deprecated
+    Deferred Clocks
+        Memory                                         : N/A
+    Max Clocks
+        Graphics                                       : 1785 MHz
+        SM                                             : 1785 MHz
+        Memory                                         : 6001 MHz
+        Video                                          : 1650 MHz
+    Max Customer Boost Clocks
+        Graphics                                       : 1785 MHz
+    SM Clock Samples
+        Duration                                       : Not Found
+        Number of Samples                              : Not Found
+        Max                                            : Not Found
+        Min                                            : Not Found
+        Avg                                            : Not Found
+    Memory Clock Samples
+        Duration                                       : Not Found
+        Number of Samples                              : Not Found
+        Max                                            : Not Found
+        Min                                            : Not Found
+        Avg                                            : Not Found
+    Clock Policy
+        Auto Boost                                     : N/A
+        Auto Boost Default                             : N/A
+
+
+exit_code=0
