@@ -21,8 +21,10 @@ typedef struct {
     float tempo_d2h_ms;
     float tempo_total_ms;
     int fbc_medido;
+    uint64_t blocos_fbc;
     unsigned long long ciclos_min;
     unsigned long long ciclos_max;
+    double ciclos_media;
     double fbc;
 } MandelbrotMetricasCuda;
 

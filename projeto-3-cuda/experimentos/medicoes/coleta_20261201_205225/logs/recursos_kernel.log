@@ -1,0 +1,38 @@
+$ cuobjdump --dump-resource-usage '/mnt/c/Users/jpabl/OneDrive/Área de Trabalho/pp/dec000107-mandelbrot-paralelo/projeto-3-cuda/compilacao/mandelbrot_cuda'
+
+Fatbin elf code:
+================
+arch = sm_75
+code version = [1,8]
+host = linux
+compile_size = 64bit
+
+Resource usage:
+ Common:
+  GLOBAL:0
+
+Fatbin elf code:
+================
+arch = sm_75
+code version = [1,8]
+host = linux
+compile_size = 64bit
+
+Resource usage:
+ Common:
+  GLOBAL:0 CONSTANT[3]:48
+ Function _Z26kernel_mandelbrot_dinamicoPiiiiS_Py:
+  REG:29 STACK:0 SHARED:16 LOCAL:0 CONSTANT[0]:392 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z24kernel_mandelbrot_basicoPiiPy:
+  REG:33 STACK:0 SHARED:8 LOCAL:0 CONSTANT[0]:376 TEXTURE:0 SURFACE:0 SAMPLER:0
+
+Fatbin ptx code:
+================
+arch = sm_75
+code version = [9,5]
+host = linux
+compile_size = 64bit
+compressed
+ptxasOptions =  --fmad false 
+
+exit_code=0

@@ -1,0 +1,3 @@
+lado,largura,altura,max_iter,execucao,geracao_s,escrita_s,status,exit_code
+8192,8192,8192,1000,1,53.666452,1.117381,ok,0
+16384,16384,16384,1000,1,213.918741,4.67341,ok,0

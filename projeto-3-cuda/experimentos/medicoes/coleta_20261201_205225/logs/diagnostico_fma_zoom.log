@@ -1,0 +1,8 @@
+$ '/mnt/c/Users/jpabl/OneDrive/Área de Trabalho/pp/dec000107-mandelbrot-paralelo/projeto-3-cuda/compilacao/mandelbrot_cuda_fma' --largura 4096 --altura 4096 --max-iter 5000 --re-min -0.745143887 --re-max -0.742143887 --im-min 0.130325904 --im-max 0.133325904 --validar --no-write --warmup 0 --reps 1
+Erro: validacao contra a implementacao serial falhou.
+tempo_amostra=1 h2d_ms=0.177376 kernel_ms=523.008423 d2h_ms=39.368095 total_ms=562.553894
+modo=basico grade=4096x4096 max_iter=5000 bloco=16x16 reps=1 warmup=0
+mediana_h2d_ms=0.177 mediana_kernel_ms=523.008 mediana_d2h_ms=39.368 mediana_total_ms=562.554 mediana_total_s=0.562554
+Validacao: total=16777216, divergentes=122 (0.000727%), max_diff=492 [REPROVADO]
+
+exit_code=1

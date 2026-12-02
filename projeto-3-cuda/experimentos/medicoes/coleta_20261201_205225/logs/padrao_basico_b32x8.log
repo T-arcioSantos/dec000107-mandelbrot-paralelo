@@ -1,0 +1,15 @@
+$ '/mnt/c/Users/jpabl/OneDrive/Área de Trabalho/pp/dec000107-mandelbrot-paralelo/projeto-3-cuda/compilacao/mandelbrot_cuda' --largura 4096 --altura 4096 --max-iter 1000 --re-min -2 --re-max 1 --im-min -1.5 --im-max 1.5 --bloco-x 32 --bloco-y 8 --modo basico --fator-sm 4 --medir-fbc --no-write --warmup 1 --reps 5
+tempo_amostra=1 h2d_ms=0.089888 kernel_ms=723.209534 d2h_ms=10.664000 total_ms=733.963440
+fbc_amostra=1 blocos=65536 ciclos_min=8854 ciclos_max=6412812 ciclos_media=1088572.534 fbc=0.998619
+tempo_amostra=2 h2d_ms=0.043232 kernel_ms=723.196411 d2h_ms=11.015712 total_ms=734.255310
+fbc_amostra=2 blocos=65536 ciclos_min=8146 ciclos_max=6405100 ciclos_media=1088621.895 fbc=0.998728
+tempo_amostra=3 h2d_ms=0.144672 kernel_ms=723.672852 d2h_ms=10.663392 total_ms=734.480896
+fbc_amostra=3 blocos=65536 ciclos_min=8162 ciclos_max=6408887 ciclos_media=1088610.817 fbc=0.998726
+tempo_amostra=4 h2d_ms=0.075456 kernel_ms=723.189453 d2h_ms=10.502624 total_ms=733.767517
+fbc_amostra=4 blocos=65536 ciclos_min=8986 ciclos_max=6402682 ciclos_media=1088634.029 fbc=0.998597
+tempo_amostra=5 h2d_ms=0.058528 kernel_ms=723.197815 d2h_ms=10.656992 total_ms=733.913330
+fbc_amostra=5 blocos=65536 ciclos_min=8741 ciclos_max=6435686 ciclos_media=1088640.216 fbc=0.998642
+modo=basico grade=4096x4096 max_iter=1000 bloco=32x8 reps=5 warmup=1
+mediana_h2d_ms=0.075 mediana_kernel_ms=723.198 mediana_d2h_ms=10.663 mediana_total_ms=733.963 mediana_total_s=0.733963
+
+exit_code=0

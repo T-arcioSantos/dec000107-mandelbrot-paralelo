@@ -1,0 +1,9 @@
+$ '/mnt/c/Users/jpabl/OneDrive/Área de Trabalho/pp/dec000107-mandelbrot-paralelo/projeto-3-cuda/compilacao/mandelbrot_cuda' --info-gpu
+GPU: NVIDIA GeForce GTX 1650
+Capacidade de computação: 7.5(flag-arch=sm_75)
+Multiprocessadores(SMs): 14
+Memoria Global: 4.00 GB
+Memoria compartilhada/Bloco: 48.00 KB | Memoria Constante: 64.00 KB
+Max Threads/Bloco: 1024 | Max Threads/SM: 1024 | warp: 32
+
+exit_code=0

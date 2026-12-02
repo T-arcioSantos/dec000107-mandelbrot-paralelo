@@ -1,0 +1,3 @@
+caso,modo,largura,altura,max_iter,bloco_x,bloco_y,escrita_ms,pgm,png,status,exit_code
+padrao,basico,4096,4096,1000,16,16,2463.779,imagens/mandelbrot_padrao.pgm,,ok,0
+zoom,basico,4096,4096,5000,16,16,2516.976,imagens/mandelbrot_zoom.pgm,,ok,0

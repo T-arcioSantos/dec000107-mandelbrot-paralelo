@@ -68,7 +68,7 @@ static void exibir_uso(const char *programa, FILE *saida) {
         "  --bloco-x N        dimensao X do bloco CUDA (padrao: 16)\n"
         "  --bloco-y N        dimensao Y do bloco CUDA (padrao: 16)\n"
         "  --modo NOME        basico | dinamico | poda | dinamico_poda\n"
-        "  --medir-fbc        mede ciclos min/max e FBC por bloco\n"
+        "  --medir-fbc        mede ciclos por bloco e calcula FBC=(Tmax-Tmin)/Tmax\n"
         "  --fator-sm N       blocos persistentes por SM no modo dinamico (padrao: 4)\n"
         "  --reps N           numero de repeticoes cronometradas (padrao: 1)\n"
         "  --warmup N         numero de execucoes de aquecimento (padrao: 1)\n"
@@ -416,7 +416,6 @@ int main(int argc, char **argv) {
     double *kern = NULL;
     double *d2h = NULL;
     double *tot = NULL;
-    double *fbcs = NULL;
 
     h_matriz = (int32_t *)malloc(bytes_matriz);
     if (!h_matriz) {
@@ -427,7 +426,7 @@ int main(int argc, char **argv) {
     for (int w = 0; w < op.warmup; ++w) {
         MandelbrotMetricasCuda metricas_descarte = {0};
         if (!mandelbrot_gerar_cuda(&op.config, h_matriz, op.bloco_x, op.bloco_y,
-                                   op.modo, op.medir_fbc, op.fator_sm,
+                                   op.modo, 0, op.fator_sm,
                                    &metricas_descarte)) {
             fprintf(stderr, "Erro: falha na execucao de warm-up %d.\n", w + 1);
             goto cleanup;
@@ -439,14 +438,12 @@ int main(int argc, char **argv) {
     kern = (double *)malloc(n_reps * sizeof(double));
     d2h  = (double *)malloc(n_reps * sizeof(double));
     tot  = (double *)malloc(n_reps * sizeof(double));
-    fbcs = (double *)malloc(n_reps * sizeof(double));
 
-    if (!h2d || !kern || !d2h || !tot || !fbcs) {
+    if (!h2d || !kern || !d2h || !tot) {
         fprintf(stderr, "Erro: falha ao alocar vetores de metricas.\n");
         goto cleanup;
     }
 
-    MandelbrotMetricasCuda ultima_metrica = {0};
     for (int r = 0; r < op.reps; ++r) {
         MandelbrotMetricasCuda m = {0};
         if (!mandelbrot_gerar_cuda(&op.config, h_matriz, op.bloco_x, op.bloco_y,
@@ -458,8 +455,25 @@ int main(int argc, char **argv) {
         kern[r] = m.tempo_kernel_ms;
         d2h[r]  = m.tempo_d2h_ms;
         tot[r]  = m.tempo_total_ms;
-        fbcs[r] = m.fbc;
-        ultima_metrica = m;
+        printf("tempo_amostra=%d h2d_ms=%.6f kernel_ms=%.6f d2h_ms=%.6f total_ms=%.6f\n",
+               r + 1,
+               m.tempo_h2d_ms,
+               m.tempo_kernel_ms,
+               m.tempo_d2h_ms,
+               m.tempo_total_ms);
+        if (op.medir_fbc) {
+            if (!m.fbc_medido) {
+                fprintf(stderr, "Erro: a medicao do FBC nao foi concluida na repeticao %d.\n", r + 1);
+                goto cleanup;
+            }
+            printf("fbc_amostra=%d blocos=%" PRIu64 " ciclos_min=%" PRIu64 " ciclos_max=%" PRIu64 " ciclos_media=%.3f fbc=%.6f\n",
+                   r + 1,
+                   m.blocos_fbc,
+                   (uint64_t)m.ciclos_min,
+                   (uint64_t)m.ciclos_max,
+                   m.ciclos_media,
+                   m.fbc);
+        }
     }
 
     double med_h2d_ms   = mediana_double(h2d, op.reps);
@@ -474,14 +488,6 @@ int main(int argc, char **argv) {
     printf("mediana_h2d_ms=%.3f mediana_kernel_ms=%.3f mediana_d2h_ms=%.3f "
            "mediana_total_ms=%.3f mediana_total_s=%.6f\n",
            med_h2d_ms, med_kern_ms, med_d2h_ms, med_total_ms, med_total_ms / 1000.0);
-
-    if (op.medir_fbc) {
-        double med_fbc = mediana_double(fbcs, op.reps);
-        printf("fbc_mediana=%.4f ciclos_min=%" PRIu64 " ciclos_max=%" PRIu64 "\n",
-               med_fbc,
-               (uint64_t)ultima_metrica.ciclos_min,
-               (uint64_t)ultima_metrica.ciclos_max);
-    }
 
     codigo_saida = EXIT_SUCCESS;
     if (op.validar) {
@@ -508,7 +514,6 @@ int main(int argc, char **argv) {
     }
 
 cleanup:
-    free(fbcs);
     free(tot);
     free(d2h);
     free(kern);

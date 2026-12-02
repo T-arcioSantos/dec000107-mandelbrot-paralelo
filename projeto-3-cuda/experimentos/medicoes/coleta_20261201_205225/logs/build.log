@@ -1,0 +1,8 @@
+$ make -C '/mnt/c/Users/jpabl/OneDrive/Área de Trabalho/pp/dec000107-mandelbrot-paralelo/projeto-3-cuda' serial cuda cuda-fma ARCH=sm_75
+make: Entering directory '/mnt/c/Users/jpabl/OneDrive/Área de Trabalho/pp/dec000107-mandelbrot-paralelo/projeto-3-cuda'
+make: Nothing to be done for 'serial'.
+make: Nothing to be done for 'cuda'.
+make: Nothing to be done for 'cuda-fma'.
+make: Leaving directory '/mnt/c/Users/jpabl/OneDrive/Área de Trabalho/pp/dec000107-mandelbrot-paralelo/projeto-3-cuda'
+
+exit_code=0

@@ -1,0 +1,29 @@
+data_local=2026-12-01T20:52:26.815113-03:00
+branch=etapa3-cuda
+head=f1819e00c265b47dfa7cb38d536d6fa2d3f4483a
+worktree_sujo=sim
+arch=sm_75
+fator_sm=4
+warmup=1
+reps=5
+lados_resolucao=4096,8192,16384
+reps_resolucao=3
+reps_serial_grande=1
+
+SHA-256 dos arquivos usados:
+projeto-3-cuda/Makefile 3add289d1bdd8fea89747b1cbe58689fd10eb90a9bc7d87b8d4339620c523d27
+projeto-3-cuda/codigo/comum/mandelbrot.c e9455446f6667066cf3f8cf4a9d448eb93aa06299302b99a166b33fb116ada14
+projeto-3-cuda/codigo/comum/mandelbrot.h 3db25c86bc4552d7f17879fa1fa2f47ae971ac2b1418711dd30e1ba2b2cadc5d
+projeto-3-cuda/codigo/comum/mandelbrot_io.c d90e67c172ece092b87207f1ed042d4da84c35b4f9265cca3ca224ca244e8014
+projeto-3-cuda/codigo/comum/mandelbrot_io.h 81d53cca7de9ae1f435b07cafd4a6d5438b639c7ab992f865ba5cfdebb2f46e8
+projeto-3-cuda/codigo/serial/mandelbrot_serial.c 456f0efb0c343922549f1b79cffe1acccd95d815ac2d91601332b46c31c878ee
+projeto-3-cuda/codigo/cuda/mandelbrot_cuda.cu 4d125aebea7002257e5db143833d5dab71cb9046c5088b586691ec210667161c
+projeto-3-cuda/codigo/cuda/mandelbrot_cuda.h 1ee2cb8ab7802bebb09af3702543266ecb6db5a03014c7fb04488af96de19035
+projeto-3-cuda/codigo/cuda/mandelbrot_cuda_main.c bf94836b6dc06913dae47d0d929ba1c03fa73ddd6ea11b5512afd116b0c0c4b1
+projeto-3-cuda/experimentos/coletar_resultados.py 9f00e4bd58f3d0fc0ae57f4a14f745c8e3013f9e500cc569eca578405e0b8069
+
+Denominadores de eficiencia (ver relatorio, Secao 2):
+compute_capability=(7, 5)
+sms=14
+nucleos_cuda_por_sm=64
+nucleos_cuda_total=896

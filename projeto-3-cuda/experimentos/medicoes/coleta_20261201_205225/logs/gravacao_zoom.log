@@ -1,0 +1,7 @@
+$ '/mnt/c/Users/jpabl/OneDrive/Área de Trabalho/pp/dec000107-mandelbrot-paralelo/projeto-3-cuda/compilacao/mandelbrot_cuda' --largura 4096 --altura 4096 --max-iter 5000 --re-min -0.745143887 --re-max -0.742143887 --im-min 0.130325904 --im-max 0.133325904 --bloco-x 16 --bloco-y 16 --modo basico --saida-bin '/mnt/c/Users/jpabl/OneDrive/Área de Trabalho/pp/dec000107-mandelbrot-paralelo/projeto-3-cuda/experimentos/medicoes/coleta_20261201_205225/mandelbrot_bin_yt3m5a0c/mandelbrot_zoom.bin' --saida-pgm '/mnt/c/Users/jpabl/OneDrive/Área de Trabalho/pp/dec000107-mandelbrot-paralelo/projeto-3-cuda/experimentos/medicoes/coleta_20261201_205225/imagens/mandelbrot_zoom.pgm' --warmup 0 --reps 1
+tempo_amostra=1 h2d_ms=0.733184 kernel_ms=605.452454 d2h_ms=43.015839 total_ms=649.201416
+modo=basico grade=4096x4096 max_iter=5000 bloco=16x16 reps=1 warmup=0
+mediana_h2d_ms=0.733 mediana_kernel_ms=605.452 mediana_d2h_ms=43.016 mediana_total_ms=649.201 mediana_total_s=0.649201
+escrita_ms=2516.976 bin=/mnt/c/Users/jpabl/OneDrive/Área de Trabalho/pp/dec000107-mandelbrot-paralelo/projeto-3-cuda/experimentos/medicoes/coleta_20261201_205225/mandelbrot_bin_yt3m5a0c/mandelbrot_zoom.bin pgm=/mnt/c/Users/jpabl/OneDrive/Área de Trabalho/pp/dec000107-mandelbrot-paralelo/projeto-3-cuda/experimentos/medicoes/coleta_20261201_205225/imagens/mandelbrot_zoom.pgm
+
+exit_code=0

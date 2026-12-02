@@ -1,0 +1,10 @@
+$ '/mnt/c/Users/jpabl/OneDrive/Área de Trabalho/pp/dec000107-mandelbrot-paralelo/projeto-3-cuda/compilacao/mandelbrot_cuda' --largura 4096 --altura 4096 --max-iter 1000 --re-min -2 --re-max 1 --im-min -1.5 --im-max 1.5 --bloco-x 16 --bloco-y 16 --modo dinamico --fator-sm 1 --no-write --warmup 1 --reps 5
+tempo_amostra=1 h2d_ms=0.060256 kernel_ms=703.227905 d2h_ms=10.470944 total_ms=713.759094
+tempo_amostra=2 h2d_ms=0.073664 kernel_ms=703.184509 d2h_ms=10.921952 total_ms=714.180115
+tempo_amostra=3 h2d_ms=0.070240 kernel_ms=703.818665 d2h_ms=10.547776 total_ms=714.436707
+tempo_amostra=4 h2d_ms=0.062400 kernel_ms=703.181396 d2h_ms=10.609088 total_ms=713.852844
+tempo_amostra=5 h2d_ms=0.058016 kernel_ms=703.199219 d2h_ms=10.460096 total_ms=713.717346
+modo=dinamico grade=4096x4096 max_iter=1000 bloco=16x16 reps=5 warmup=1
+mediana_h2d_ms=0.062 mediana_kernel_ms=703.199 mediana_d2h_ms=10.548 mediana_total_ms=713.853 mediana_total_s=0.713853
+
+exit_code=0

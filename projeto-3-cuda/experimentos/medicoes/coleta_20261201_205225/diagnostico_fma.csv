@@ -1,0 +1,3 @@
+caso,largura,altura,max_iter,pixels,divergentes,divergentes_pct,max_diff,status,igualdade_exata,criterio_5_5,exit_code
+padrao,4096,4096,1000,16777216,964,0.005746,548,REPROVADO,nao,nao,1
+zoom,4096,4096,5000,16777216,122,0.000727,492,REPROVADO,nao,nao,1

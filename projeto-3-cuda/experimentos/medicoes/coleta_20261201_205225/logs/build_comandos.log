@@ -1,0 +1,18 @@
+$ make -C '/mnt/c/Users/jpabl/OneDrive/Área de Trabalho/pp/dec000107-mandelbrot-paralelo/projeto-3-cuda' -B -n serial cuda cuda-fma ARCH=sm_75
+make: Entering directory '/mnt/c/Users/jpabl/OneDrive/Área de Trabalho/pp/dec000107-mandelbrot-paralelo/projeto-3-cuda'
+mkdir -p compilacao
+cc -Icodigo/comum -Icodigo/cuda -std=c11 -O2 -Wall -Wextra -Wpedantic -ffp-contract=off -fopenmp \
+	codigo/comum/mandelbrot.c \
+	codigo/comum/mandelbrot_io.c \
+	codigo/serial/mandelbrot_serial.c \
+	-o compilacao/mandelbrot_serial -lm -fopenmp
+cc -Icodigo/comum -Icodigo/cuda -std=c11 -O2 -Wall -Wextra -Wpedantic -ffp-contract=off -c codigo/comum/mandelbrot.c -o compilacao/mandelbrot.o
+cc -Icodigo/comum -Icodigo/cuda -std=c11 -O2 -Wall -Wextra -Wpedantic -ffp-contract=off -c codigo/comum/mandelbrot_io.c -o compilacao/mandelbrot_io.o
+cc -Icodigo/comum -Icodigo/cuda -std=c11 -O2 -Wall -Wextra -Wpedantic -ffp-contract=off -c codigo/cuda/mandelbrot_cuda_main.c -o compilacao/mandelbrot_cuda_main.o
+nvcc -O3 --fmad=false -arch=sm_75 -Icodigo/comum -Icodigo/cuda -c codigo/cuda/mandelbrot_cuda.cu -o compilacao/mandelbrot_cuda.o
+nvcc -arch=sm_75 compilacao/mandelbrot.o compilacao/mandelbrot_io.o compilacao/mandelbrot_cuda_main.o compilacao/mandelbrot_cuda.o -o compilacao/mandelbrot_cuda -lm
+nvcc -O3 -arch=sm_75 -Icodigo/comum -Icodigo/cuda -c codigo/cuda/mandelbrot_cuda.cu -o compilacao/mandelbrot_cuda_fma.o
+nvcc -arch=sm_75 compilacao/mandelbrot.o compilacao/mandelbrot_io.o compilacao/mandelbrot_cuda_main.o compilacao/mandelbrot_cuda_fma.o -o compilacao/mandelbrot_cuda_fma -lm
+make: Leaving directory '/mnt/c/Users/jpabl/OneDrive/Área de Trabalho/pp/dec000107-mandelbrot-paralelo/projeto-3-cuda'
+
+exit_code=0

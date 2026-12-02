@@ -1,0 +1,7 @@
+$ lsb_release -a
+Distributor ID:	Ubuntu
+Description:	Ubuntu 26.04 LTS
+Release:	26.04
+Codename:	resolute
+
+exit_code=0
